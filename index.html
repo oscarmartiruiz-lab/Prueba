@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidades de Medida en Informática</title>
+    <!-- 1. Carga de Tailwind CSS para un diseño moderno y rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilo para la fuente Inter, que es limpia y legible */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Ocultamos todas las secciones de contenido por defecto */
+        .content-section {
+            display: none;
+        }
+        /* La sección activa se mostrará */
+        .content-section.active {
+            display: block;
+        }
+        /* Estilos para el feedback del quiz */
+        .feedback {
+            display: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        .feedback.correct {
+            display: block;
+            background-color: #d1fae5; /* Verde claro */
+            color: #065f46; /* Verde oscuro */
+        }
+        .feedback.incorrect {
+            display: block;
+            background-color: #fee2e2; /* Rojo claro */
+            color: #991b1b; /* Rojo oscuro */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- 2. Barra de Navegación Lateral -->
+        <nav class="w-full md:w-64 bg-white shadow-md">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-indigo-600">Aprende Bits y Bytes</h1>
+                <p class="text-sm text-gray-500 mt-1">Tu guía de informática.</p>
+            </div>
+            <ul class="mt-4">
+                <!-- Los enlaces de navegación tienen un atributo 'data-target' que coincide con el ID de la sección a mostrar -->
+                <li class="nav-link active-link"><a href="#" data-target="inicio" class="block px-6 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">Inicio</a></li>
+                <li class="nav-link"><a href="#" data-target="bit-byte" class="block px-6 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">El Bit y el Byte</a></li>
+                <li class="nav-link"><a href="#" data-target="unidades" class="block px-6 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">Unidades de Medida</a></li>
+                <li class="nav-link"><a href="#" data-target="sistemas" class="block px-6 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">Sistemas (Bin, Hex, Oct)</a></li>
+                <li class="nav-link"><a href="#" data-target="juegos" class="block px-6 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">¡A Practicar! (Juegos)</a></li>
+            </ul>
+        </nav>
+
+        <!-- 3. Contenedor Principal del Contenido -->
+        <main class="flex-1 p-8 md:p-12 overflow-y-auto">
+
+            <!-- SECCIÓN 1: INICIO -->
+            <section id="inicio" class="content-section active">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">¡Bienvenido/a al mundo digital!</h2>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    ¿Alguna vez te has preguntado cómo un ordenador, una máquina "tonta", puede guardar tus fotos, reproducir música o conectarte con el mundo?
+                    La respuesta es simple: todo lo reduce a números.
+                </p>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    Los ordenadores no entienden de letras, colores o sonidos. Solo entienden dos estados: <strong>encendido</strong> o <strong>apagado</strong>. Como un interruptor de la luz.
+                </p>
+                <div class="bg-indigo-50 p-6 rounded-lg shadow-sm">
+                    <p class="text-xl font-medium text-indigo-700">
+                        A estos estados les damos un valor:
+                    </p>
+                    <ul class="list-disc list-inside mt-4 text-lg text-gray-700 space-y-2">
+                        <li><span class="font-bold text-red-600">0</span> = Apagado (Sin electricidad)</li>
+                        <li><span class="font-bold text-green-600">1</span> = Encendido (Con electricidad)</li>
+                    </ul>
+                    <p class="mt-4 text-lg text-gray-700">
+                        Todo lo que haces en un ordenador, ¡absolutamente todo!, se traduce a una larguísima secuencia de ceros y unos.
+                    </p>
+                </div>
+                <p class="mt-6 text-lg text-gray-700">
+                    En esta guía, aprenderemos cómo medimos esa información y cómo la representamos. ¡Usa el menú de la izquierda para navegar por las lecciones!
+                </p>
+            </section>
+
+            <!-- SECCIÓN 2: EL BIT Y EL BYTE -->
+            <section id="bit-byte" class="content-section">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">El Bit y el Byte</h2>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    Ya sabemos que la información se guarda como <span class="font-bold">0</span>s y <span class="font-bold">1</span>s. Vamos a darles nombre.
+                </p>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-3">Bit (b)</h3>
+                    <p class="text-lg text-gray-700">
+                        Es la unidad de información más pequeña posible. Es un solo dígito que solo puede ser <strong>0</strong> o <strong>1</strong>.
+                    </p>
+                    <p class="text-lg text-gray-700 mt-2">
+                        La palabra "Bit" viene de <span class="font-medium">"Binary Digit"</span> (dígito binario).
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-3">Byte (B)</h3>
+                    <p class="text-lg text-gray-700">
+                        Un bit es muy poca información. Para guardar algo útil (como una letra), necesitamos agruparlos.
+                    </p>
+                    <p class="text-xl font-medium text-gray-800 my-4 text-center bg-gray-50 p-4 rounded">
+                        1 Byte = 8 Bits
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        ¿Por qué 8? Es un estándar que se adoptó hace décadas. Con 8 bits (8 interruptores), podemos crear 256 combinaciones diferentes ($2^8$ = 256).
+                    </p>
+                    <p class="text-lg text-gray-700 mt-2">
+                        Esto es suficiente para representar todas las letras (mayúsculas y minúsculas), números (0-9) y símbolos ($, %, &, etc.) de nuestro teclado.
+                    </p>
+                    <p class="text-lg text-gray-700 mt-4 font-mono bg-gray-800 text-white p-4 rounded">
+                        <!-- Ejemplo de cómo se representa la letra 'A' en binario (código ASCII) -->
+                        <span class="text-green-400">01000001</span> = La letra 'A'
+                    </p>
+                </div>
+                <div class="mt-8 p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 rounded">
+                    <p class="font-bold">¡Ojo a la minúscula y mayúscula!</p>
+                    <p>Fíjate bien: <strong>b</strong> = bit (la unidad pequeña), <strong>B</strong> = Byte (la unidad grande, 8 bits). ¡Esto es muy importante!</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: UNIDADES DE MEDIDA -->
+            <section id="unidades" class="content-section">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Unidades de Medida (Almacenamiento)</h2>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    Un Byte (una letra) sigue siendo poco. Un documento de texto tiene miles de bytes. Una canción, millones. Una película, miles de millones.
+                </p>
+                <p class="text-lg text-gray-700 mb-6">
+                    Necesitamos prefijos para medir cantidades grandes, igual que usamos "Kilo" para 1.000 gramos o "Mega" para 1.000.000.
+                </p>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-4">El "problema" de los 1000 vs 1024</h3>
+                    <p class="text-lg text-gray-700 mb-4">
+                        Aquí hay algo que confunde a todo el mundo, pero es fácil de entender:
+                    </p>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-2 mb-4">
+                        <li>Los <strong>humanos</strong> pensamos en <strong>base 10</strong> (decimal): 10, 100, 1000.</li>
+                        <li>Los <strong>ordenadores</strong> piensan en <strong>base 2</strong> (binario). Y en base 2, el número "redondo" más cercano a 1000 es $2^{10}$, que es <strong>1024</strong>.</li>
+                    </ul>
+                    <p class="text-lg text-gray-700 mb-4">
+                        Por esto, durante años, "Kilo" en informática no significaba 1000, sino 1024.
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        Hoy, para evitar confusiones, existen dos sistemas. Los verás en los juegos de la siguiente sección.
+                    </p>
+                </div>
+
+                <h3 class="text-3xl font-bold text-gray-800 my-8">Unidades Comunes (Base 1024)</h3>
+                <p class="text-lg text-gray-700 mb-6">
+                    Este es el sistema que tu sistema operativo (como Windows o macOS) suele usar para medir la memoria RAM o el espacio en disco.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h4 class="text-2xl font-bold text-indigo-700">Kilobyte (KB)</h4>
+                        <p class="text-lg mt-2 font-medium">1 KB = 1.024 Bytes</p>
+                        <p class="text-gray-600 mt-2">Ej: Un email de texto corto.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h4 class="text-2xl font-bold text-indigo-700">Megabyte (MB)</h4>
+                        <p class="text-lg mt-2 font-medium">1 MB = 1.024 Kilobytes (KB)</p>
+                        <p class="text-gray-600 mt-2">Ej: Una canción en MP3.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h4 class="text-2xl font-bold text-indigo-700">Gigabyte (GB)</h4>
+                        <p class="text-lg mt-2 font-medium">1 GB = 1.024 Megabytes (MB)</p>
+                        <p class="text-gray-600 mt-2">Ej: Una película en HD.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h4 class="text-2xl font-bold text-indigo-700">Terabyte (TB)</h4>
+                        <p class="text-lg mt-2 font-medium">1 TB = 1.024 Gigabytes (GB)</p>
+                        <p class="text-gray-600 mt-2">Ej: El disco duro de tu ordenador.</p>
+                    </div>
+                </div>
+                 <div class="mt-8 p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-800 rounded">
+                    <p class="font-bold">¿Por qué mi disco de 1 TB dice que tiene 931 GB?</p>
+                    <p>¡Por esta confusión! Los fabricantes de discos duros venden usando el sistema decimal (Base 10: 1 TB = 1.000.000.000.000 Bytes). Pero tu ordenador mide usando el sistema binario (Base 1024). Al hacer la conversión, ¡esos "billones" de bytes equivalen a unos 931 GB "reales" para el sistema!</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: SISTEMAS DE REPRESENTACIÓN -->
+            <section id="sistemas" class="content-section">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Sistemas de Representación</h2>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    Ya dominamos el binario (base 2). Pero hay un problema: ¡es muy largo!
+                </p>
+                <p class="text-lg font-mono bg-gray-800 text-white p-4 rounded mb-6">
+                    <span class="text-gray-400 block">Este número binario:</span>
+                    <span class="text-yellow-400">1111 1010 1100 1110</span>
+                    <span class="text-gray-400 block mt-2">Es este número decimal:</span>
+                    <span class="text-green-400">64206</span>
+                </p>
+                <p class="text-lg text-gray-700 mb-6">
+                    Es muy difícil para un humano leer o escribir ese número binario sin cometer errores. Por eso, los programadores inventaron "atajos" o "abreviaturas": los sistemas <strong>Octal</strong> y <strong>Hexadecimal</strong>.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-3">Sistema Octal (Base 8)</h3>
+                        <p class="text-lg text-gray-700 mb-4">
+                            Usa 8 dígitos: del <strong>0 al 7</strong> (nunca verás un 8 o 9).
+                        </p>
+                        <p class="text-lg text-gray-700">
+                            <strong>La clave:</strong> Cada dígito octal representa exactamente <strong>3 dígitos binarios</strong>.
+                        </p>
+                        <p class="text-lg text-gray-700 mt-2 font-mono bg-gray-100 p-2 rounded">
+                           <span class="text-green-600">111</span> (binario) = <span class="text-indigo-600">7</span> (octal)
+                        </p>
+                        <p class="text-lg text-gray-700 mt-2">
+                           Hoy en día se usa menos, pero fue muy popular en los inicios de la informática.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-4 border-indigo-500">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-3">Sistema Hexadecimal (Base 16)</h3>
+                        <p class="text-lg text-gray-700 mb-4">
+                            ¡Este es el más importante hoy! Se usa en todos lados (colores web, direcciones de memoria, errores...).
+                        </p>
+                        <p class="text-lg text-gray-700 mb-4">
+                            Usa 16 "dígitos": <strong>0-9</strong> y luego las letras <strong>A, B, C, D, E, F</strong>.
+                        </p>
+                        <ul class="list-disc list-inside text-lg text-gray-700 mb-4 ml-4">
+                            <li>A = 10 (decimal)</li>
+                            <li>B = 11 (decimal)</li>
+                            <li>...</li>
+                            <li>F = 15 (decimal)</li>
+                        </ul>
+                         <p class="text-lg text-gray-700">
+                            <strong>La súper-clave:</strong> Cada dígito hexadecimal representa exactamente <strong>4 dígitos binarios</strong>.
+                        </p>
+                        <p class="text-lg text-gray-700 mt-2 font-mono bg-gray-100 p-2 rounded">
+                           <span class="text-green-600">1111</span> (binario) = <span class="text-indigo-600">F</span> (hex) <br>
+                           <span class="text-green-600">1010</span> (binario) = <span class="text-indigo-600">A</span> (hex)
+                        </p>
+                        <p class="text-lg text-gray-700 mt-4">
+                           ¿Recuerdas el número larguísimo de antes?
+                        </p>
+                         <p class="text-lg font-mono bg-gray-800 text-white p-4 rounded mt-2">
+                            <span class="text-yellow-400">1111 1010 1100 1110</span><br>
+                            <span class="text-green-400"> F    A    C    E</span>
+                        </p>
+                        <p class="text-lg text-gray-700 mt-2">
+                           ¡Es "FACE" en hexadecimal! Mucho más corto y fácil de recordar que el binario.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- SECCIÓN 5: JUEGOS Y ACTIVIDADES -->
+            <section id="juegos" class="content-section">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">¡A Practicar!</h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    La mejor forma de aprender es haciendo. ¡Vamos a probar estas herramientas!
+                </p>
+
+                <!-- JUEGO 1: Conversor de Unidades -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-4">Conversor de Almacenamiento</h3>
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <input type="number" id="unitValue" class="flex-1 p-3 border border-gray-300 rounded-lg text-lg" placeholder="Valor">
+                        <select id="unitFrom" class="p-3 border border-gray-300 rounded-lg text-lg bg-white">
+                            <option value="B">Bytes (B)</option>
+                            <option value="KB">Kilobytes (KB)</option>
+                            <option value="MB">Megabytes (MB)</option>
+                            <option value="GB">Gigabytes (GB)</option>
+                            <option value="TB">Terabytes (TB)</option>
+                        </select>
+                        <span class="font-bold text-xl text-gray-600">a</span>
+                        <select id="unitTo" class="p-3 border border-gray-300 rounded-lg text-lg bg-white">
+                            <option value="B">Bytes (B)</option>
+                            <option value="KB">Kilobytes (KB)</option>
+                            <option value="MB">Megabytes (MB)</option>
+                            <option value="GB">Gigabytes (GB)</option>
+                            <option value="TB">Terabytes (TB)</option>
+                        </select>
+                        <button id="convertUnitBtn" class="bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 text-lg">Convertir</button>
+                    </div>
+                    <p id="unitResult" class="mt-4 text-2xl font-bold text-gray-800"></p>
+                </div>
+                
+                <!-- JUEGO 2: Conversor de Bases -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-4">Conversor de Sistemas Numéricos</h3>
+                    <p class="text-gray-600 mb-4">Escribe un número en cualquier campo y pulsa "Convertir" para ver su equivalencia en los otros sistemas.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Decimal (Base 10)</label>
+                            <input type="text" id="numDecimal" class="w-full p-3 border border-gray-300 rounded-lg text-lg font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Binario (Base 2)</label>
+                            <input type="text" id="numBinary" class="w-full p-3 border border-gray-300 rounded-lg text-lg font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Hexadecimal (Base 16)</label>
+                            <input type="text" id="numHex" class="w-full p-3 border border-gray-300 rounded-lg text-lg font-mono uppercase">
+                        </div>
+                    </div>
+                    <button id="convertNumBtn" class="mt-6 bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 text-lg">Convertir</button>
+                    <button id="clearNumBtn" class="mt-6 bg-gray-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition duration-300 text-lg">Limpiar</button>
+                    <p id="numError" class="mt-4 text-red-600 font-medium"></p>
+                </div>
+
+                <!-- JUEGO 3: Mini Quiz -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-4">Mini Quiz Rápido</h3>
+                    <div id="quiz-container">
+                        <p id="quiz-question" class="text-xl font-medium text-gray-800 mb-4"></p>
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Las opciones se generarán aquí -->
+                        </div>
+                        <div id="quiz-feedback" class="feedback"></div>
+                        <button id="quiz-next" class="mt-6 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 text-lg" style="display: none;">Siguiente</button>
+                    </div>
+                    <div id="quiz-results" class="hidden">
+                        <h4 class="text-2xl font-bold text-green-600">¡Quiz completado!</h4>
+                        <p class="text-xl mt-2">Tu puntuación: <span id="quiz-score" class="font-bold"></span></p>
+                        <button id="quiz-restart" class="mt-6 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 text-lg">Volver a empezar</button>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- 4. Lógica de JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- LÓGICA DE NAVEGACIÓN ---
+            const navLinks = document.querySelectorAll('.nav-link a');
+            const sections = document.querySelectorAll('.content-section');
+            const navLi = document.querySelectorAll('.nav-link');
+
+            function showSection(targetId) {
+                // Ocultar todas las secciones
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Quitar clase activa a todos los links
+                navLi.forEach(link => {
+                    link.classList.remove('active-link');
+                    link.querySelector('a').classList.remove('text-indigo-600');
+                    link.querySelector('a').classList.add('text-gray-700');
+                });
+
+                // Mostrar la sección objetivo
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+
+                // Resaltar el link del menú
+                const activeLink = document.querySelector(`.nav-link a[data-target="${targetId}"]`);
+                if (activeLink) {
+                    activeLink.parentElement.classList.add('active-link');
+                    activeLink.classList.add('text-indigo-600');
+                    activeLink.classList.remove('text-gray-700');
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('data-target');
+                    showSection(targetId);
+                });
+            });
+
+            // Mostrar la sección "inicio" por defecto
+            showSection('inicio');
+
+            // --- LÓGICA DEL CONVERSOR DE UNIDADES ---
+            const convertUnitBtn = document.getElementById('convertUnitBtn');
+            const unitValueInput = document.getElementById('unitValue');
+            const unitFromResult = document.getElementById('unitFrom');
+            const unitToResult = document.getElementById('unitTo');
+            const unitResult = document.getElementById('unitResult');
+            
+            // Usamos 1024 (el estándar binario)
+            const unitsInBytes = {
+                'B': 1,
+                'KB': 1024,
+                'MB': Math.pow(1024, 2),
+                'GB': Math.pow(1024, 3),
+                'TB': Math.pow(1024, 4)
+            };
+
+            convertUnitBtn.addEventListener('click', () => {
+                const value = parseFloat(unitValueInput.value);
+                const from = unitFromResult.value;
+                const to = unitToResult.value;
+
+                if (isNaN(value)) {
+                    unitResult.innerText = "Por favor, introduce un número válido.";
+                    return;
+                }
+
+                // 1. Convertir el valor de entrada a Bytes
+                const valueInBytes = value * unitsInBytes[from];
+
+                // 2. Convertir de Bytes a la unidad de destino
+                const result = valueInBytes / unitsInBytes[to];
+
+                // Formatear el resultado para que no tenga tantos decimales
+                unitResult.innerText = `${value} ${from} = ${result.toLocaleString('es-ES', { maximumFractionDigits: 5 })} ${to}`;
+            });
+
+            // --- LÓGICA DEL CONVERSOR DE BASES ---
+            const convertNumBtn = document.getElementById('convertNumBtn');
+            const clearNumBtn = document.getElementById('clearNumBtn');
+            const numDecimal = document.getElementById('numDecimal');
+            const numBinary = document.getElementById('numBinary');
+            const numHex = document.getElementById('numHex');
+            const numError = document.getElementById('numError');
+
+            convertNumBtn.addEventListener('click', () => {
+                numError.innerText = ""; // Limpiar errores previos
+                let baseValue = 0;
+                let fromBase = 10;
+
+                // Detectar qué campo se ha rellenado
+                if (numDecimal.value) {
+                    baseValue = parseInt(numDecimal.value, 10);
+                    fromBase = 10;
+                } else if (numBinary.value) {
+                    baseValue = parseInt(numBinary.value, 2);
+                    fromBase = 2;
+                } else if (numHex.value) {
+                    baseValue = parseInt(numHex.value, 16);
+                    fromBase = 16;
+                } else {
+                    numError.innerText = "Escribe un valor en uno de los campos.";
+                    return;
+                }
+
+                if (isNaN(baseValue)) {
+                    numError.innerText = "El valor introducido no es válido para esa base.";
+                    return;
+                }
+
+                // Rellenar todos los campos con las conversiones
+                if (fromBase !== 10) numDecimal.value = baseValue.toString(10);
+                if (fromBase !== 2) numBinary.value = baseValue.toString(2);
+                if (fromBase !== 16) numHex.value = baseValue.toString(16).toUpperCase();
+            });
+
+            clearNumBtn.addEventListener('click', () => {
+                numDecimal.value = "";
+                numBinary.value = "";
+                numHex.value = "";
+                numError.innerText = "";
+            });
+
+            // --- LÓGICA DEL MINI QUIZ ---
+            const quizQuestions = [
+                {
+                    question: "¿Cuántos bits forman un Byte?",
+                    options: ["1", "8", "16", "1024"],
+                    correct: 1 // Índice de la respuesta correcta (8)
+                },
+                {
+                    question: "¿Qué unidad es más grande que un Gigabyte (GB)?",
+                    options: ["Megabyte (MB)", "Kilobyte (KB)", "Terabyte (TB)", "Bit (b)"],
+                    correct: 2
+                },
+                {
+                    question: "El sistema Hexadecimal (Base 16) usa números y...",
+                    options: ["Solo letras de la A a la C", "Letras de la A a la F", "No usa letras", "Letras de la A a la Z"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué valor representa la letra 'A' en hexadecimal?",
+                    options: ["1", "16", "9", "10"],
+                    correct: 3
+                },
+                {
+                    question: "Un Kilobyte (KB) estándar en informática equivale a...",
+                    options: ["1000 Bytes", "1024 Bytes", "8 Bytes", "100 Bytes"],
+                    correct: 1
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+
+            const quizContainer = document.getElementById('quiz-container');
+            const quizQuestion = document.getElementById('quiz-question');
+            const quizOptions = document.getElementById('quiz-options');
+            const quizFeedback = document.getElementById('quiz-feedback');
+            const quizNextBtn = document.getElementById('quiz-next');
+            const quizResults = document.getElementById('quiz-results');
+            const quizScore = document.getElementById('quiz-score');
+            const quizRestartBtn = document.getElementById('quiz-restart');
+
+            function loadQuestion() {
+                // Limpiar estado anterior
+                quizOptions.innerHTML = "";
+                quizFeedback.style.display = 'none';
+                quizFeedback.className = 'feedback'; // Reset class
+                quizNextBtn.style.display = 'none';
+
+                if (currentQuestionIndex >= quizQuestions.length) {
+                    // Fin del quiz
+                    showResults();
+                    return;
+                }
+
+                const q = quizQuestions[currentQuestionIndex];
+                quizQuestion.innerText = q.question;
+                
+                q.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.innerText = option;
+                    button.classList.add('block', 'w-full', 'p-3', 'text-left', 'border', 'border-gray-300', 'rounded-lg', 'hover:bg-gray-100', 'transition', 'duration-200');
+                    button.dataset.index = index;
+                    button.addEventListener('click', checkAnswer);
+                    quizOptions.appendChild(button);
+                });
+            }
+
+            function checkAnswer(e) {
+                const selectedIndex = parseInt(e.currentTarget.dataset.index);
+                const correctIndex = quizQuestions[currentQuestionIndex].correct;
+
+                // Deshabilitar todos los botones
+                quizOptions.querySelectorAll('button').forEach(btn => {
+                    btn.disabled = true;
+                    // Marcar el correcto en verde
+                    if (parseInt(btn.dataset.index) === correctIndex) {
+                        btn.classList.add('bg-green-200', 'border-green-400');
+                    }
+                });
+
+                if (selectedIndex === correctIndex) {
+                    // Respuesta correcta
+                    score++;
+                    quizFeedback.innerText = "¡Correcto!";
+                    quizFeedback.classList.add('correct');
+                } else {
+                    // Respuesta incorrecta
+                    quizFeedback.innerText = `¡Incorrecto! La respuesta era: ${quizQuestions[currentQuestionIndex].options[correctIndex]}`;
+                    quizFeedback.classList.add('incorrect');
+                    // Marcar el seleccionado en rojo
+                    e.currentTarget.classList.add('bg-red-200', 'border-red-400');
+                }
+                
+                quizNextBtn.style.display = 'block';
+            }
+
+            quizNextBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                loadQuestion();
+            });
+
+            function showResults() {
+                quizContainer.style.display = 'none';
+                quizResults.style.display = 'block';
+                quizScore.innerText = `${score} de ${quizQuestions.length}`;
+            }
+            
+            quizRestartBtn.addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                score = 0;
+                quizContainer.style.display = 'block';
+                quizResults.style.display = 'none';
+                loadQuestion();
+            });
+
+            // Cargar la primera pregunta al inicio
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
